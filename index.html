@@ -167,7 +167,7 @@ html[lang="en"] .section-head .eyebrow { display: none; }
 }
 .case.tracking .case-cover::before { opacity: 1; }
 .case-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff22; }
-.case-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .65s cubic-bezier(.2,.8,.25,1); }
+.case-cover > :is(img,svg) { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .65s cubic-bezier(.2,.8,.25,1); }
 [data-details="case-2"] img { object-position: 10% 50%; }
 .case-copy { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 20px 2px 0; }
 .case-info { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
@@ -176,7 +176,7 @@ html[lang="en"] .section-head .eyebrow { display: none; }
 .open-icon, .close-case { border: 1px solid #d3e5ff36; color: #d6dfed; }
 .case:is(.tracking,:focus-visible) .open-icon, .close-case:hover { background: #eaf2ff; color: #090d15; }
 .case:is(.tracking,:focus-visible) .open-icon { transform: scale(1.08); }
-.case:is(.tracking,:focus-visible) img { transform: scale(1.035); }
+.case:is(.tracking,:focus-visible) .case-cover > :is(img,svg) { transform: scale(1.035); }
 .case:active .open-icon { transform: scale(.92); }
 .project-grid.changing .case-cover { transition: none; }
 .project-grid.changing .case-cover img { transform: none; }
@@ -186,6 +186,15 @@ html[lang="en"] .section-head .eyebrow { display: none; }
 .list .case-copy { padding: 0 2px 0 28px; }
 .list .case-info { display: grid; grid-template-columns: minmax(170px, 16vw) 1fr; }
 .list .case-name { font-size: 1.25rem; }
+/* Personal projects share the card interactions, but have their own collection. */
+.personal-grid { grid-template-columns: repeat(auto-fit, minmax(28%, 1fr)); }
+.personal-grid .case:nth-child(n+4) { display: none; }
+.personal-grid .case-info { flex-direction: column; align-items: flex-start; gap: 6px; }
+.personal-grid .case:is(.tracking,:focus-visible) .case-cover {
+  box-shadow: inset 0 0 0 1px #b6e4ff66, 0 0 0 1px #8cc8ff6b, 0 10px 42px -16px rgb(var(--tint) / .56);
+}
+.personal-grid .case-type { line-height: 1.65; text-wrap: pretty; }
+.next[hidden] { display: none; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
   --surface: #0e1017; background: var(--surface); color: var(--ink);
@@ -287,6 +296,7 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .pill:active, .view-switch button:active, .close-case:active,
   .case:is(.tracking,:focus-visible) :is(.open-icon,img), .case:active .open-icon,
+  .case:is(.tracking,:focus-visible) .case-cover > svg,
   .contact-links .icon, .article-link:is(:hover,:focus-visible) .article-art svg { transform: none; }
 }
 
@@ -319,12 +329,12 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
   :root { --width: min(89vw, 540px); --header: 64px; }
   .brand span { display: none; }
   .header-inner { grid-template-columns: auto 1fr auto; }
-  nav { justify-self: center; gap: clamp(16px, 4.8vw, 32px); }
-  nav a { font-size: .875rem; }
+  nav { justify-self: center; gap: clamp(10px, 3.3vw, 28px); }
+  nav a { font-size: .875rem; white-space: nowrap; }
   nav::after { width: 4px; height: 4px; bottom: 6px; }
   .language { min-height: 34px; font-size: .8125rem; gap: 6px; padding-inline: 10px; }
   .language .icon { width: 15px; height: 15px; }
-  html[lang="en"] nav { gap: clamp(10px, 3.4vw, 24px); }
+  html[lang="en"] nav { gap: clamp(8px, 2.4vw, 20px); }
   html[lang="en"] nav a { font-size: .8125rem; }
   .hero {
     padding: var(--header) 0 56px; flex-direction: column; min-height: 0; text-align: center;
@@ -380,11 +390,14 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
   .footer-inner { height: 82px; gap: 8px; font-size: .8125rem; }
 }
 @media (max-width: 445px) {
-  html[lang="en"] .language .icon { display: none; }
+  .language .icon { display: none; }
+  html[lang="en"] nav a { font-size: .75rem; }
+  .language { padding-inline: 8px; }
   html[lang="en"] .hero-actions .pill { padding-inline: 14px; }
 }
 @media (max-width: 370px) {
-  .language .icon { display: none; }
+  nav { gap: 9px; }
+  nav a { font-size: .8125rem; }
   html[lang="en"] nav { gap: 8px; }
   html[lang="en"] nav a { font-size: .75rem; }
   html[lang="en"] .language { padding-inline: 7px; }
@@ -395,6 +408,12 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
   .hero-actions { gap: 8px; }
   .hero-actions .pill { min-width: 120px; padding-inline: 13px; }
   .list .open-icon { display: none; }
+}
+@media (max-width: 355px) {
+  html[lang="zh-CN"] .header-inner { width: 94vw; }
+  html[lang="en"] .brand { display: none; }
+  html[lang="en"] .header-inner { grid-template-columns: 1fr auto; }
+  html[lang="en"] nav { justify-self: start; }
 }
 @media (forced-colors: active) {
   .name, .article-info strong { color: CanvasText; }
@@ -412,7 +431,8 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
       </a>
       <nav aria-label="主导航">
         <a href="#home" aria-current="location" data-en="Home">首页</a>
-        <a href="#projects" data-en="Projects">项目</a>
+        <a href="#projects" data-en="Work">精选项目</a>
+        <a href="#personal" data-en="Personal">个人项目</a>
         <a href="#articles" data-en="Writing">文章</a>
         <a href="#contact" data-en="Contact">联系</a>
       </nav>
@@ -461,7 +481,7 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
       <div class="section-head">
         <div>
           <p class="eyebrow" lang="en" data-en="Portfolio">Projects</p>
-          <h2 id="projects-title" data-en="Projects">精选项目</h2>
+          <h2 id="projects-title" data-en="Selected work">精选项目</h2>
         </div>
         <div class="view-switch">
           <button type="button" aria-pressed="true" data-view="cards" data-chinese="卡片视图" data-english="Grid view"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>
@@ -525,6 +545,216 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
             <span class="case-info">
               <span class="case-name" data-en="Huoyan">火眼</span>
               <span class="case-type" data-en="Compliance risk monitoring">合规风险监测与治理平台</span>
+            </span>
+            <span class="open-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </section>
+    <section id="personal" class="chapter" aria-labelledby="personal-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" lang="en">Personal Projects</p>
+          <h2 id="personal-title" data-en="Personal projects">个人项目</h2>
+        </div>
+      </div>
+      <div class="project-grid personal-grid">
+        <button type="button" class="case" data-details="contract-review" style="--tint:76 127 255" aria-haspopup="dialog">
+          <span class="case-cover">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600" aria-hidden="true" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+              <defs>
+                <linearGradient id="law-sky" x1=".06" y1=".1" x2="1" y2=".83">
+                  <stop stop-color="#c6defe"/><stop offset=".46" stop-color="#8fb6fa"/><stop offset="1" stop-color="#4055d9"/>
+                </linearGradient>
+                <radialGradient id="law-day" cx=".51" cy=".03" r=".73">
+                  <stop stop-color="#eff9ff"/><stop offset=".65" stop-color="#e0edff" stop-opacity=".25"/><stop offset="1" stop-color="#91b8ff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="law-fold" x1=".23" y1=".1" x2=".74" y2=".78">
+                  <stop stop-color="#7392ff"/><stop offset=".38" stop-color="#d4f0ff"/><stop offset=".57" stop-color="#8bbfff"/><stop offset="1" stop-color="#506ae9"/>
+                </linearGradient>
+                <linearGradient id="law-rim" x1=".03" y1=".96" x2=".85" y2=".14">
+                  <stop stop-color="#4b77f4"/><stop offset=".42" stop-color="#b6e1ff"/><stop offset=".7" stop-color="#deeefe"/><stop offset="1" stop-color="#7987ef"/>
+                </linearGradient>
+                <linearGradient id="law-brand" x1="0" y1="0" x2=".6" y2="1">
+                  <stop stop-color="#659dff"/><stop offset=".6" stop-color="#276aff"/><stop offset="1" stop-color="#293adc"/>
+                </linearGradient>
+                <linearGradient id="law-page" x2=".4" y2="1">
+                  <stop stop-color="white"/><stop offset="1" stop-color="#f3f7ff"/>
+                </linearGradient>
+                <linearGradient id="law-risk" x2="1" y2="1">
+                  <stop stop-color="#ffd093"/><stop offset=".62" stop-color="#ffa349"/><stop offset="1" stop-color="#ff7751"/>
+                </linearGradient>
+                <filter id="law-paper-shadow" x="-50%" y="-60%" width="200%" height="230%">
+                  <feDropShadow dx="0" dy="20" stdDeviation="21" flood-color="#132d91" flood-opacity=".23"/>
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#182f7e" flood-opacity=".07"/>
+                </filter>
+              </defs>
+              <rect width="1110" height="600" fill="url(#law-sky)"/>
+              <rect width="1110" height="600" fill="url(#law-day)"/>
+              <path d="M-64 548Q280 142 621 169T1170 -112V684H-64Z" fill="url(#law-fold)" opacity=".62" stroke="#daefff" stroke-width="2"/>
+              <path d="M-28 627C81 342 398 294 623 253S1071 79 1172 -83V671H-28Z" fill="url(#law-rim)" stroke="#d1eaff" stroke-width="2"/>
+              <path d="M25 640C287 387 531 426 755 338S1061 176 1160 21V656Z" fill="url(#law-fold)" stroke="#c7e6ff" stroke-width="2"/>
+              <path d="M455 647C645 419 863 537 1142 170V679Z" fill="url(#law-rim)" stroke="#c6e8ff" stroke-width="2" opacity=".74"/>
+              <!-- The contract and an annotation are linked at the highlighted clause. -->
+              <g filter="url(#law-paper-shadow)">
+                <rect x="116" y="72" width="562" height="480" rx="24" fill="#e8f2ff" transform="rotate(-5 397 312)" opacity=".74" stroke="#fff" stroke-width="2"/>
+                <rect x="128" y="56" width="562" height="480" rx="23" fill="url(#law-page)" stroke="white" stroke-width="2"/>
+              </g>
+              <path d="M128 134H690" stroke="#e2e8f5" stroke-width="2"/>
+              <g transform="translate(168 76)">
+                <path fill="url(#law-brand)" d="M5 0H24L34 11V35Q34 40 29 40H5Q0 40 0 35V5Q0 0 5 0Z"/>
+                <path d="M23 0V8Q23 11 26 11H34" fill="#b6d4ff"/>
+                <path d="M8 19H25M8 26H20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <text x="218" y="104" fill="#2a3c65" font-size="24" font-weight="600" data-en="Contract">合同原文</text>
+              <rect x="559" y="77" width="92" height="37" rx="18.5" fill="#edf3ff"/>
+              <text x="605" y="102" text-anchor="middle" fill="#4960a0" font-size="20" font-weight="500" data-en="Sample">示例</text>
+              <text x="171" y="203" fill="#152449" font-size="35" font-weight="700" data-en="Software Agreement">软件服务合同</text>
+              <path d="M175 237H526M175 261H439" stroke-width="9" stroke-linecap="round" stroke="#d6dfed"/>
+              <text x="171" y="322" fill="#354665" font-weight="600" font-size="24" data-en="3. Payment terms">第三条　付款方式</text>
+              <rect x="166" y="341" width="350" height="43" rx="6" fill="#ffedbd"/>
+              <path d="M170 384H512" stroke="#f9b14b" stroke-width="3" stroke-linecap="round"/>
+              <text x="177" y="371" fill="#694728" font-size="23" data-en="Payment date to be agreed.">付款期限由双方另行约定。</text>
+              <path d="M175 416H497M175 441H538M175 466H362" stroke="#d5dfed" stroke-width="9" stroke-linecap="round"/>
+              <g filter="url(#law-paper-shadow)">
+                <rect x="589" y="123" width="408" height="292" rx="25" fill="#fff" stroke="#f1f6ff" stroke-width="2"/>
+                <rect x="607" y="438" width="374" height="82" rx="41" fill="url(#law-page)" stroke="#fff" stroke-width="2"/>
+              </g>
+              <path d="M514 363H589" stroke="#ef9c35" stroke-width="3" stroke-dasharray="6 5"/>
+              <circle cx="514" cy="363" r="9" fill="#ffa635" stroke="#fff" stroke-width="4"/>
+              <circle cx="589" cy="363" r="7" fill="#ffa635" stroke="#fff" stroke-width="3"/>
+              <g transform="translate(628 148)">
+                <path d="M18 0Q26 6 36 7V17Q36 32 18 42Q0 32 0 17V7Q10 6 18 0" fill="url(#law-brand)"/>
+                <path d="M10 20L16 26 26 14" fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <text x="680" y="180" fill="#152449" font-weight="700" font-size="27" data-en="Review report">审查报告</text>
+              <circle cx="684" cy="260" r="51" fill="none" stroke="#ebeff8" stroke-width="12"/>
+              <circle cx="684" cy="260" r="51" fill="none" stroke="url(#law-risk)" stroke-width="12" stroke-dasharray="198.68 321" transform="rotate(-90 684 260)" stroke-linecap="round"/>
+              <text x="684" y="274" fill="#203154" font-size="40" font-weight="700" text-anchor="middle">62</text>
+              <text x="779" y="247" fill="#445471" font-weight="500" font-size="23" data-en="Risk score">风险评分</text>
+              <rect x="777" y="262" width="146" height="39" rx="11" fill="#fff2dd"/>
+              <text x="850" y="289" font-size="21" text-anchor="middle" font-weight="600" fill="#bc5d04" data-en="Medium">中等风险</text>
+              <path d="M627 330H958" stroke="#e4eaf2" stroke-width="2"/>
+              <path d="M639 350L653 375H625Z" fill="#ff9c3a" stroke-linejoin="round" stroke="#ff9c3a" stroke-width="3"/>
+              <path d="M639 358V365M639 370V371" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <text x="668" y="373" fill="#39476a" font-size="23" font-weight="500" data-en="Unclear payment date">付款期限不明确</text>
+              <path d="M664 457Q667 475 685 479Q668 482 664 501Q660 482 643 479Q660 476 664 457M683 452Q684 460 692 461Q684 463 683 471Q681 463 674 461Q681 460 683 452" fill="url(#law-brand)"/>
+              <text x="708" y="488" fill="#3c5698" font-size="24" font-weight="500" data-en="Legal Q&amp;A">法律问答</text>
+              <path d="M913 476Q913 466 923 466H943Q953 466 953 476V483Q953 492 943 492H928L917 500V491Q913 489 913 483Z" stroke="#507afd" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+              <path d="M925 479H941" stroke="#507afd" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="case-copy">
+            <span class="case-info">
+              <span class="case-name" data-en="AI Contract Review Assistant">智能合同审查助手</span>
+              <span class="case-type" data-en="Identify risky clauses and generate a review report.">用 AI 识别合同风险，生成审查报告</span>
+            </span>
+            <span class="open-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
+          </span>
+        </button>
+        <button type="button" class="case" data-details="quick-research" style="--tint:52 199 204" aria-haspopup="dialog">
+          <span class="case-cover">
+            <svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600" aria-hidden="true" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+              <defs>
+                <linearGradient id="research-sky" x1="0" y1="0" x2=".88" y2=".94">
+                  <stop stop-color="#dcf7f3"/><stop offset=".4" stop-color="#8de6de"/><stop offset=".8" stop-color="#38afbb"/><stop offset="1" stop-color="#0f7695"/>
+                </linearGradient>
+                <radialGradient id="research-halo" cx=".8" cy=".25" r=".78">
+                  <stop stop-color="#e4fff7"/><stop offset="1" stop-color="#3ac5bd" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="research-swell" x1=".1" y1=".7" x2=".92" y2=".43">
+                  <stop stop-color="#249bb5"/><stop offset=".44" stop-color="#86e6d8"/><stop offset=".68" stop-color="#c5ffe7"/><stop offset="1" stop-color="#6bc5d7"/>
+                </linearGradient>
+                <linearGradient id="research-glass" x1="0" y1=".5" x2="1" y2=".45">
+                  <stop stop-color="#bdfff1"/><stop offset=".3" stop-color="#68d5e1"/><stop offset=".66" stop-color="#ccfff8"/><stop offset="1" stop-color="#7ad7ea"/>
+                </linearGradient>
+                <linearGradient id="research-paper" x2=".27" y2="1">
+                  <stop stop-color="#fff"/><stop offset="1" stop-color="#f4fbff"/>
+                </linearGradient>
+                <linearGradient id="research-teal" x2="0" y2="1">
+                  <stop stop-color="#16cbb1"/><stop offset="1" stop-color="#0e9999"/>
+                </linearGradient>
+                <linearGradient id="research-indigo" x2="0" y2="1">
+                  <stop stop-color="#a59aff"/><stop offset="1" stop-color="#6767db"/>
+                </linearGradient>
+                <filter id="research-shadow" x="-50%" y="-60%" width="200%" height="230%">
+                  <feDropShadow dx="0" dy="19" stdDeviation="24" flood-color="#0d5a70" flood-opacity=".25"/>
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#073644" flood-opacity=".06"/>
+                </filter>
+              </defs>
+              <rect width="1110" height="600" fill="url(#research-sky)"/>
+              <rect width="1110" height="600" fill="url(#research-halo)"/>
+              <g fill="none" stroke-width="109" transform="rotate(-22 548 304)">
+                <ellipse cx="544" cy="388" rx="642" ry="316" stroke="url(#research-swell)"/>
+                <ellipse cx="544" cy="400" rx="570" ry="272" stroke="url(#research-glass)"/>
+                <ellipse cx="544" cy="418" rx="543" ry="220" stroke="url(#research-swell)"/>
+                <g opacity=".85" stroke="#ddfffa" stroke-width="2">
+                  <ellipse cx="544" cy="388" rx="696" ry="370"/>
+                  <ellipse cx="544" cy="400" rx="624" ry="326"/>
+                  <ellipse cx="544" cy="418" rx="597" ry="274"/>
+                </g>
+              </g>
+              <!-- Illustrative competitor report. No actual market metrics are used. -->
+              <g filter="url(#research-shadow)">
+                <rect x="111" y="94" width="610" height="459" rx="23" fill="#e4fffb" opacity=".72" stroke="white" stroke-width="2" transform="rotate(-4 416 324)"/>
+                <rect x="121" y="71" width="610" height="463" rx="23" fill="url(#research-paper)" stroke="#fff" stroke-width="2"/>
+              </g>
+              <g transform="translate(163 108)">
+                <path d="M1 26L22 13 43 26 22 39Z" fill="#057982"/>
+                <path d="M1 17L22 4 43 17 22 30Z" fill="#0eb2a4"/>
+                <path d="M1 8L22 -5 43 8 22 21Z" fill="#38dbb6"/>
+                <path d="M22 -5L43 8 22 21V-5" fill="#039d8b"/>
+              </g>
+              <text x="221" y="134" fill="#17364b" font-weight="700" font-size="29" letter-spacing="-1">quick research</text>
+              <rect x="439" y="106" width="92" height="36" rx="18" fill="#def6f2"/>
+              <text x="485" y="131" fill="#247b74" font-size="20" text-anchor="middle" font-weight="500" data-en="Sample">示例</text>
+              <text x="162" y="204" fill="#102f42" font-size="36" font-weight="700" letter-spacing="-.7" data-en="Competitive analysis">竞品调研分析报告</text>
+              <circle cx="174" cy="243" r="7" fill="#0ab398"/>
+              <text x="192" y="251" font-size="20" fill="#495f71" data-en="Product A">产品 A</text>
+              <circle cx="327" cy="243" r="7" fill="#7a74ee"/>
+              <text x="345" y="251" font-size="20" fill="#495f71" data-en="Product B">产品 B</text>
+              <path d="M164 286H516M164 337H516M164 388H516" fill="none" stroke-width="2" stroke-dasharray="6 6" stroke="#d7e6ee"/>
+              <path d="M164 439H516" stroke="#cbdce5" stroke-width="2"/>
+              <rect x="176" y="322" width="23" height="116" rx="5" fill="url(#research-teal)"/><rect x="204" y="353" width="23" height="85" rx="5" fill="url(#research-indigo)"/>
+              <rect x="262" y="352" width="23" height="86" rx="5" fill="url(#research-teal)"/><rect x="290" y="314" width="23" height="124" rx="5" fill="url(#research-indigo)"/>
+              <rect x="348" y="336" width="23" height="102" rx="5" fill="url(#research-teal)"/><rect x="376" y="365" width="23" height="73" rx="5" fill="url(#research-indigo)"/>
+              <rect x="434" y="346" width="23" height="92" rx="5" fill="url(#research-teal)"/><rect x="462" y="304" width="23" height="134" rx="5" fill="url(#research-indigo)"/>
+              <g text-anchor="middle" font-size="18" fill="#486274" font-weight="500">
+                <text x="202" y="475" data-en="Ease">易用性</text>
+                <text x="288" y="475" data-en="Features">功能</text>
+                <text x="374" y="475" data-en="Support">服务</text>
+                <text x="460" y="475" data-en="Value">性价比</text>
+              </g>
+              <rect x="556" y="101" width="449" height="423" rx="25" fill="white" stroke="#f4fffe" stroke-width="2" filter="url(#research-shadow)"/>
+              <g text-anchor="middle" font-size="20" fill="#45596d" font-weight="500">
+                <text x="778" y="175" data-en="Performance">性能</text>
+                <text x="948" y="301" data-en="Ease">易用性</text>
+                <text x="872" y="484" data-en="Features">功能</text>
+                <text x="687" y="484" data-en="Support">服务</text>
+                <text x="608" y="301" data-en="Value">性价比</text>
+              </g>
+              <g stroke="#dae5ec" stroke-width="2" fill="none">
+                <polygon points="778 311 803.7 329.7 793.9 359.8 762.1 359.8 752.3 329.7"/>
+                <polygon points="778 284 829.4 321.3 809.7 381.7 746.3 381.7 726.6 321.3"/>
+                <polygon points="778 257 855 313 825.6 403.5 730.4 403.5 701 313"/>
+                <polygon points="778 230 880.7 304.6 841.5 425.4 714.5 425.4 675.3 304.6"/>
+                <polygon points="778 203 906.4 296.3 857.4 447.2 698.6 447.2 649.6 296.3"/>
+                <path d="M778 338L778 203 M778 338L906.4 296.3 M778 338L857.4 447.2 M778 338L698.6 447.2 M778 338L649.6 296.3"/>
+              </g>
+              <polygon points="778 250 894 300.3 821.5 397.9 708.1 434.3 701.9 313.3" stroke-width="4" stroke-linejoin="round" stroke="#6a64e8" fill="#6a64e8" fill-opacity=".17"/>
+              <g fill="#6a64e8" stroke="#fff" stroke-width="2.5">
+                <circle cx="778" cy="250" r="6"/><circle cx="894" cy="300.3" r="6"/><circle cx="821.5" cy="397.9" r="6"/><circle cx="708.1" cy="434.3" r="6"/><circle cx="701.9" cy="313.3" r="6"/>
+              </g>
+              <polygon points="778 208 850.3 314.5 848.5 435.1 730.4 403.5 668.6 302.5" stroke-width="4" stroke-linejoin="round" stroke="#059f91" fill="#059f91" fill-opacity=".17"/>
+              <g fill="#059f91" stroke="#fff" stroke-width="2.5">
+                <circle cx="778" cy="208" r="6"/><circle cx="850.3" cy="314.5" r="6"/><circle cx="848.5" cy="435.1" r="6"/><circle cx="730.4" cy="403.5" r="6"/><circle cx="668.6" cy="302.5" r="6"/>
+              </g>
+            </svg>
+          </span>
+          <span class="case-copy">
+            <span class="case-info">
+              <span class="case-name" lang="en">quick research</span>
+              <span class="case-type" data-en="Generate competitive analysis reports automatically.">自动生成竞品调研分析报告</span>
             </span>
             <span class="open-icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>
           </span>
@@ -754,6 +984,12 @@ footer img { width: 27px; height: 27px; border-radius: 50%; }
   <template id="case-5">
     <p data-en="A compliance platform that helps business and compliance teams at Ant Group identify risks under regulatory rules, trace their sources and track how they are resolved.">蚂蚁集团的合规风险监测与治理平台，帮助业务和合规团队依据监管规则识别风险、追查来源并跟踪处置进度。</p>
   </template>
+  <template id="contract-review">
+    <p data-en="A contract compliance tool for in-house legal teams, law firms and financial institutions. Once a contract is uploaded, AI analyzes its clauses, flags risks, identifies relevant laws and regulations, and generates a review report with a risk score. Users can also look up legal provisions and start a review through the built-in legal Q&amp;A assistant.">面向企业法务、律所与金融机构的合同合规工具。上传合同文档后，AI 会解析条款、识别风险、关联法律法规，并生成审查报告和风险评分。用户还可以通过内置的法律问答助手查询法条、发起审查。</p>
+  </template>
+  <template id="quick-research">
+    <p data-en="A tool that automatically turns competitor research into an analysis report.">一款自动产出竞品调研分析报告的产品。</p>
+  </template>
   <script>
 // Only run motion while the visitor allows it. The final layout never depends on an animation.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -909,14 +1145,16 @@ document.querySelectorAll('.article-art svg > g').forEach(lines => {
 
 
 (() => {
-  const grid = document.querySelector('.project-grid');
+  const grid = document.querySelector('#projects .project-grid');
   const list = Array.from(grid.querySelectorAll('.case'));
+  const personal = Array.from(document.querySelectorAll('#personal .case')).slice(0,3);
+  const collections = [list, personal];
   const buttons = document.querySelectorAll('.view-switch button');
   const dialog = document.querySelector('dialog');
   const close = dialog.querySelector('.close-case');
   const next = dialog.querySelector('.next button');
   const en = () => document.documentElement.lang === 'en';
-  let index = 0;
+  let collection = list, index = 0;
   const covers = list.map(item => item.querySelector('.case-cover'));
   let layout = [];
   function settleLayout() {
@@ -969,7 +1207,7 @@ document.querySelectorAll('.article-art svg > g').forEach(lines => {
       button.title = en() ? button.dataset.english : button.dataset.chinese;
       button.setAttribute('aria-label', button.title);
     });
-    list.forEach(item => {
+    collections.flat().forEach(item => {
       const title = item.querySelector('.case-name').textContent;
       const subtitle = item.querySelector('.case-type').textContent;
       item.setAttribute('aria-label',title+' · '+subtitle);
@@ -998,19 +1236,25 @@ document.querySelectorAll('.article-art svg > g').forEach(lines => {
   function display(i) {
     if (dialog.classList.contains('closing')) return;
     index = i;
-    const item = list[i];
+    const item = collection[i];
     const details = document.getElementById(item.dataset.details).content.cloneNode(true);
     if (en()) details.querySelectorAll('[data-en]').forEach(n => n.textContent=n.dataset.en);
     dialog.querySelector('.details').replaceChildren(details);
     const cover = dialog.querySelector('.dialog-image');
-    const image = item.querySelector('img');
+    const image = item.querySelector('.case-cover > :is(img,svg)');
+    const illustration = image.localName === 'svg';
     cover.width = image.naturalWidth || Number(image.getAttribute('width'));
     cover.height = image.naturalHeight || Number(image.getAttribute('height'));
-    cover.src = image.src;
-    cover.alt = item.querySelector('.case-name').textContent + (en() ? ' interface' : '项目界面');
+    // Reuse the translated artwork without duplicating its SVG IDs in the document.
+    cover.src = illustration
+      ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(image))
+      : image.src;
+    const description = illustration ? (en() ? ' concept illustration' : '界面示意图') : (en() ? ' interface' : '项目界面');
+    cover.alt = item.querySelector('.case-name').textContent + description;
     dialog.style.setProperty('--tint',item.style.getPropertyValue('--tint'));
     dialog.querySelector('h2').textContent = item.querySelector('.case-name').textContent;
-    const nextName=list[(i+1)%list.length].querySelector('.case-name').textContent;
+    next.parentElement.hidden = collection.length < 2;
+    const nextName=collection[(i+1)%collection.length].querySelector('.case-name').textContent;
     next.textContent=(en()?'Next project · ':'下一个项目 · ')+nextName;
     if (!dialog.open) {
       settleLayout();
@@ -1043,8 +1287,13 @@ document.querySelectorAll('.article-art svg > g').forEach(lines => {
     }
     panelMotion.onfinish = done;
   }
-  list.forEach((item,i)=>item.addEventListener('click',()=>display(i)));
-  next.addEventListener('click',()=>display((index+1)%list.length));
+  collections.forEach(group => group.forEach((item,i) => {
+    item.addEventListener('click', () => {
+      collection = group;
+      display(i);
+    });
+  }));
+  next.addEventListener('click',()=>display((index+1)%collection.length));
   close.addEventListener('click', dismiss);
   dialog.addEventListener('cancel',event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('click',e => {
